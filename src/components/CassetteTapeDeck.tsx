@@ -15,8 +15,18 @@ import {
   Sun,
   Radio,
   Maximize2,
+  Shuffle,
 } from 'lucide-react';
 import { soundFX } from '../services/soundEffects';
+
+function shuffleArray<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
 export interface DiscTrack {
   id: number;
@@ -104,13 +114,14 @@ export const CassetteTapeDeck: React.FC<{ doomMode?: boolean }> = ({ doomMode = 
   const [isExpanded, setIsExpanded] = useState<boolean>(() => !doomMode);
   const userInteractedRef = useRef<boolean>(false);
   const [tracks, setTracks] = useState<DiscTrack[]>(() =>
-    doomMode ? [DOOM_FEATURED_TRACK, ...POPULAR_DISC_TRACKS] : POPULAR_DISC_TRACKS
+    doomMode ? [DOOM_FEATURED_TRACK, ...shuffleArray(POPULAR_DISC_TRACKS)] : shuffleArray(POPULAR_DISC_TRACKS)
   );
   const [stationFilter, setStationFilter] = useState<'all' | 'gta6' | 'hits'>('all');
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [isLoadingAudio, setIsLoadingAudio] = useState<boolean>(false);
   const [isLooping, setIsLooping] = useState<boolean>(false);
+  const [isShuffled, setIsShuffled] = useState<boolean>(true);
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
   const [duration, setDuration] = useState<number>(30);
@@ -186,7 +197,7 @@ export const CassetteTapeDeck: React.FC<{ doomMode?: boolean }> = ({ doomMode = 
               }
             : t;
         });
-        const remainingAlbumTracks = extraGtaTracks.filter((t) => !seenIds.has(t.id));
+        const remainingAlbumTracks = shuffleArray(extraGtaTracks.filter((t) => !seenIds.has(t.id)));
         updatedList = [...hydratedExisting, ...remainingAlbumTracks];
         return updatedList;
       });
@@ -440,7 +451,13 @@ export const CassetteTapeDeck: React.FC<{ doomMode?: boolean }> = ({ doomMode = 
         }}
         onEnded={() => {
           if (!isLooping) {
-            playTrackAtIndex(currentIndex + 1);
+            if (isShuffled && tracks.length > 1) {
+              let rand = Math.floor(Math.random() * tracks.length);
+              if (rand === currentIndex) rand = (rand + 1) % tracks.length;
+              playTrackAtIndex(rand);
+            } else {
+              playTrackAtIndex(currentIndex + 1);
+            }
           }
         }}
         onError={() => {
@@ -741,7 +758,7 @@ export const CassetteTapeDeck: React.FC<{ doomMode?: boolean }> = ({ doomMode = 
                 </div>
 
                 {/* Tactile Boombox Transport Keys */}
-                <div className="grid grid-cols-5 gap-1.5">
+                <div className="grid grid-cols-6 gap-1">
                   <button
                     type="button"
                     onClick={() => {
@@ -760,12 +777,33 @@ export const CassetteTapeDeck: React.FC<{ doomMode?: boolean }> = ({ doomMode = 
                     type="button"
                     onClick={() => {
                       soundFX.playPop();
+                      const nextShuffle = !isShuffled;
+                      setIsShuffled(nextShuffle);
+                      if (nextShuffle && tracks.length > 1) {
+                        const activeTrack = tracks[currentIndex];
+                        const others = shuffleArray(tracks.filter((_, idx) => idx !== currentIndex));
+                        setTracks(activeTrack ? [activeTrack, ...others] : others);
+                        setCurrentIndex(0);
+                      }
+                    }}
+                    title={isShuffled ? 'Shuffle On (Tap to turn off)' : 'Shuffle Off (Tap to shuffle queue)'}
+                    className={`py-2 rounded-xl border-2 border-black flex items-center justify-center cursor-pointer transition active:translate-y-0.5 shadow-[2px_2px_0px_#000] ${
+                      isShuffled ? 'bg-[#A3E635] text-black' : 'bg-white text-black hover:bg-[#FAF4E4]'
+                    }`}
+                  >
+                    <Shuffle className="w-3.5 h-3.5" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundFX.playPop();
                       playTrackAtIndex(currentIndex - 1);
                     }}
                     title="Previous Track"
                     className="py-2 rounded-xl bg-white hover:bg-[#FFE600] text-black border-2 border-black shadow-[2px_2px_0px_#000] flex items-center justify-center cursor-pointer transition active:translate-y-0.5"
                   >
-                    <SkipBack className="w-4 h-4 fill-black" />
+                    <SkipBack className="w-3.5 h-3.5 fill-black" />
                   </button>
 
                   <button
@@ -787,12 +825,18 @@ export const CassetteTapeDeck: React.FC<{ doomMode?: boolean }> = ({ doomMode = 
                     type="button"
                     onClick={() => {
                       soundFX.playPop();
-                      playTrackAtIndex(currentIndex + 1);
+                      if (isShuffled && tracks.length > 1) {
+                        let rand = Math.floor(Math.random() * tracks.length);
+                        if (rand === currentIndex) rand = (rand + 1) % tracks.length;
+                        playTrackAtIndex(rand);
+                      } else {
+                        playTrackAtIndex(currentIndex + 1);
+                      }
                     }}
                     title="Next Track"
                     className="py-2 rounded-xl bg-white hover:bg-[#FFE600] text-black border-2 border-black shadow-[2px_2px_0px_#000] flex items-center justify-center cursor-pointer transition active:translate-y-0.5"
                   >
-                    <SkipForward className="w-4 h-4 fill-black" />
+                    <SkipForward className="w-3.5 h-3.5 fill-black" />
                   </button>
 
                   <button
