@@ -1,0 +1,551 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+
+  body {
+    background-color: #F4ECD8;
+    color: #0A0A0A;
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  }
+
+  button, a, textarea, input {
+    touch-action: manipulation;
+  }
+
+  h1, h2, h3, h4, h5, h6, .display-font, .comic-font {
+    font-family: 'Bangers', 'Space Grotesk', sans-serif;
+    letter-spacing: 0.045em;
+    font-weight: 400;
+  }
+}
+
+/* Custom Scrollbar - Comic Ink */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F4ECD8;
+  border-left: 2px solid #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #0A0A0A;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Aged Comic Newsprint + Subtle Halftone Print Texture */
+.comic-newsprint-bg {
+  background-color: #F4ECD8;
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(0, 229, 255, 0.14) 0%, transparent 36%),
+    radial-gradient(circle at 92% 86%, rgba(255, 30, 110, 0.12) 0%, transparent 38%),
+    radial-gradient(rgba(10, 10, 10, 0.09) 1.3px, transparent 1.3px);
+  background-size: 100% 100%, 100% 100%, 12px 12px;
+}
+
+/* Legacy alias kept for compatibility */
+.neo-grid-bg {
+  background-color: #F4ECD8;
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(0, 229, 255, 0.14) 0%, transparent 36%),
+    radial-gradient(circle at 92% 86%, rgba(255, 30, 110, 0.12) 0%, transparent 38%),
+    radial-gradient(rgba(10, 10, 10, 0.09) 1.3px, transparent 1.3px);
+  background-size: 100% 100%, 100% 100%, 12px 12px;
+}
+
+/* Ben-Day Halftone Dot Overlays */
+.comic-halftone-cyan {
+  background-image: radial-gradient(rgba(0, 229, 255, 0.35) 1.8px, transparent 1.8px);
+  background-size: 8px 8px;
+}
+.comic-halftone-yellow {
+  background-image: radial-gradient(rgba(255, 230, 0, 0.48) 1.8px, transparent 1.8px);
+  background-size: 8px 8px;
+}
+.comic-halftone-magenta {
+  background-image: radial-gradient(rgba(255, 30, 110, 0.25) 1.8px, transparent 1.8px);
+  background-size: 8px 8px;
+}
+.comic-halftone-ink {
+  background-image: radial-gradient(rgba(10, 10, 10, 0.09) 1.5px, transparent 1.5px);
+  background-size: 7px 7px;
+}
+.comic-halftone-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.4px, transparent 1.4px);
+  background-size: 9px 9px;
+}
+
+/* Radial Comic Action Speed Lines */
+.comic-speed-rays {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(10, 10, 10, 0.055) 0deg 4deg,
+    transparent 4deg 12deg
+  );
+}
+
+/* Hand-Inked Comic Crosshatching Shadow Corners */
+.comic-crosshatch {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(10, 10, 10, 0.14) 0px, rgba(10, 10, 10, 0.14) 1.5px, transparent 1.5px, transparent 7px),
+    repeating-linear-gradient(-45deg, rgba(10, 10, 10, 0.1) 0px, rgba(10, 10, 10, 0.1) 1.5px, transparent 1.5px, transparent 7px);
+}
+
+/* Faded Ben-Day Print Halftone Corner Fade */
+.comic-benday-corner {
+  background-image: radial-gradient(rgba(10, 10, 10, 0.22) 1.6px, transparent 1.6px);
+  background-size: 7px 7px;
+  -webkit-mask-image: radial-gradient(circle at top left, black 10%, transparent 72%);
+  mask-image: radial-gradient(circle at top left, black 10%, transparent 72%);
+}
+
+/* Authentic Comic Book Hand-Inked Double Panel Frame */
+.comic-ink-panel {
+  border: 4px solid #0A0A0A;
+  box-shadow: 6px 6px 0px #0A0A0A;
+}
+
+/* Comic Thought Bubble Dots Trail */
+.comic-thought-trail {
+  position: relative;
+}
+.comic-thought-trail::before {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 38px;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 3px solid #0A0A0A;
+}
+.comic-thought-trail::after {
+  content: '';
+  position: absolute;
+  bottom: -27px;
+  left: 26px;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 2.5px solid #0A0A0A;
+}
+
+/* Jagged Comic Shout / Action Bubble Polygon */
+.comic-shout-box {
+  clip-path: polygon(
+    2% 14%, 14% 4%, 26% 14%, 40% 2%, 54% 13%, 68% 3%, 82% 14%, 96% 5%,
+    93% 28%, 100% 48%, 92% 68%, 98% 90%,
+    82% 86%, 68% 98%, 52% 87%, 38% 98%, 22% 87%, 8% 96%,
+    4% 72%, 0% 48%, 6% 28%
+  );
+}
+
+/* Holographic Trading Card Prism Foil Sheen */
+.holo-foil-border {
+  background: linear-gradient(
+    130deg,
+    #FFE600 0%,
+    #00E5FF 25%,
+    #FF1E6E 50%,
+    #22C55E 75%,
+    #FFE600 100%
+  );
+  background-size: 220% 220%;
+}
+
+/* Authentic Graded Comic Slab Top Header Pattern */
+.slab-header-grid {
+  background-image:
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+/* Holographic Authentic Foil Stamp */
+@keyframes holoSealSpin {
+  0%, 100% { filter: hue-rotate(0deg) saturate(1.2); }
+  50% { filter: hue-rotate(90deg) saturate(1.4); }
+}
+.animate-holo-seal {
+  animation: holoSealSpin 4s linear infinite;
+}
+
+/* Authentic Crisp-Edged Comic Book Panels */
+.comic-panel {
+  border: 4px solid #0A0A0A;
+  box-shadow: 6px 6px 0px #0A0A0A;
+}
+.comic-panel-sm {
+  border: 3px solid #0A0A0A;
+  box-shadow: 4px 4px 0px #0A0A0A;
+}
+
+/* Classic Comic Narrator Caption Box */
+.comic-narrator-box {
+  background: #FFE600;
+  color: #0A0A0A;
+  border: 3px solid #0A0A0A;
+  box-shadow: 3px 3px 0px #0A0A0A;
+}
+
+/* Comic Speech Bubble with Ink Tail */
+.comic-speech-bubble {
+  position: relative;
+  background: #FFFFFF;
+  border: 4px solid #0A0A0A;
+  border-radius: 28px;
+  box-shadow: 6px 6px 0px #0A0A0A;
+}
+.comic-speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -24px;
+  left: 44px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 24px 22px 0 0;
+  border-color: #0A0A0A transparent transparent transparent;
+}
+.comic-speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 48px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 18px 15px 0 0;
+  border-color: #FFFFFF transparent transparent transparent;
+}
+
+/* Pop-Art Comic Strip Action Header Ribbon */
+.hazard-tape {
+  background: repeating-linear-gradient(
+    -45deg,
+    #00E5FF,
+    #00E5FF 14px,
+    #FFE600 14px,
+    #FFE600 28px,
+    #FF1E6E 28px,
+    #FF1E6E 42px
+  );
+}
+
+/* Infinite Marquee Animation */
+@keyframes marquee {
+  0% { transform: translate3d(0%, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.animate-marquee {
+  display: flex;
+  width: 200%;
+  will-change: transform;
+  animation: marquee 18s linear infinite;
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0%, 0, 0); }
+}
+.animate-marquee-reverse {
+  display: flex;
+  width: 200%;
+  will-change: transform;
+  animation: marquee-reverse 20s linear infinite;
+}
+
+@keyframes stickerFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+.animate-sticker-float {
+  animation: stickerFloat 3.5s ease-in-out infinite;
+}
+
+@keyframes neoModalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(28px) rotate(-2deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-4px) rotate(0.6deg);
+  }
+  80% {
+    transform: scale(0.99) translateY(1px) rotate(-0.2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+}
+.animate-neo-pop {
+  animation: neoModalPop 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes backdropFadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.animate-backdrop-fade {
+  animation: backdropFadeIn 0.22s ease-out forwards;
+}
+
+@keyframes neoShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+.animate-shake {
+  animation: neoShake 0.35s ease-in-out both;
+}
+
+@keyframes screenFlash {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.animate-screen-flash {
+  animation: screenFlash 0.45s ease-out forwards;
+}
+
+@keyframes heroSlap {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.8) rotate(-2deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(4px) scale(1.03) rotate(0.6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+.animate-hero-slap {
+  animation: heroSlap 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cyberGlitch {
+  0%, 92%, 100% { transform: translate3d(0, 0, 0); }
+  94% { transform: translate3d(-2px, 1px, 0) skewX(-3deg); }
+  96% { transform: translate3d(2px, -1px, 0) skewX(2deg); }
+}
+.animate-cyber-glitch {
+  text-shadow:
+    3px 3px 0px #0A0A0A,
+    -3px -2px 0px #00E5FF,
+    5px 5px 0px #FF1E6E;
+  will-change: transform;
+  animation: cyberGlitch 6s ease-in-out infinite;
+}
+
+@keyframes panelPop {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.96) rotate(-0.8deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.015) rotate(0.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+.animate-ticket-slam {
+  animation: panelPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ticketKick {
+  0% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(0.97) rotate(-1deg); }
+  70% { transform: scale(1.02) rotate(0.6deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.animate-ticket-kick {
+  animation: ticketKick 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes giantStampSlam {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(2.6) rotate(-22deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(0.92) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1) rotate(-6deg);
+  }
+}
+.animate-giant-stamp {
+  will-change: transform, opacity;
+  animation: giantStampSlam 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes receiptEject {
+  0% { opacity: 1; transform: scale(1); }
+  30% { opacity: 1; transform: scale(1.03) rotate(-1deg); }
+  100% { opacity: 0; transform: translate3d(0, -40px, 0) scale(0.92); }
+}
+.animate-receipt-eject {
+  will-change: transform, opacity;
+  animation: receiptEject 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes discSwapPop {
+  0% { opacity: 0.45; transform: scale(0.84) rotate(-26deg); }
+  65% { opacity: 1; transform: scale(1.05) rotate(5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.animate-disc-swap {
+  animation: discSwapPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes stickerOrbitA {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-10deg) scale(1); }
+  50% { transform: translate3d(0, -5px, 0) rotate(-3deg) scale(1.04); }
+}
+@keyframes stickerOrbitB {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(8deg) scale(1); }
+  50% { transform: translate3d(0, -5px, 0) rotate(14deg) scale(1.05); }
+}
+@keyframes stickerWiggle {
+  0%, 100% { transform: rotate(-5deg) scale(1); }
+  50% { transform: rotate(5deg) scale(1.04); }
+}
+.animate-sticker-a { will-change: transform; animation: stickerOrbitA 3.2s ease-in-out infinite; }
+.animate-sticker-b { will-change: transform; animation: stickerOrbitB 3.8s ease-in-out infinite; }
+.animate-sticker-wiggle { will-change: transform; animation: stickerWiggle 4s ease-in-out infinite; }
+
+@keyframes ambientFloat1 {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-10deg); }
+  50% { transform: translate3d(14px, -20px, 0) rotate(10deg); }
+}
+@keyframes ambientFloat2 {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(12deg); }
+  50% { transform: translate3d(-16px, -24px, 0) rotate(-12deg); }
+}
+.animate-ambient-1 { animation: ambientFloat1 8.5s ease-in-out infinite; }
+.animate-ambient-2 { animation: ambientFloat2 10.5s ease-in-out infinite; }
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-140%) skewX(-22deg); }
+  45%, 100% { transform: translateX(240%) skewX(-22deg); }
+}
+.animate-shimmer-sweep { animation: shimmerSweep 3.8s ease-in-out infinite; }
+
+@keyframes drawerSpring {
+  0% { opacity: 0; transform: translateY(36px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-drawer-spring { animation: drawerSpring 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes popInBounce {
+  0% { opacity: 0; transform: scale(0.8) translateY(10px); }
+  70% { opacity: 1; transform: scale(1.04) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-pop-in { animation: popInBounce 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+@keyframes clickSpark {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+  60% { opacity: 1; transform: translate(-50%, -95%) scale(1.2) rotate(12deg); }
+  100% { opacity: 0; transform: translate(-50%, -140%) scale(0.85) rotate(24deg); }
+}
+.animate-click-spark { animation: clickSpark 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes tapeReelSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.animate-tape-spin { will-change: transform; animation: tapeReelSpin 2.6s linear infinite; }
+
+@keyframes vuEqualizer {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+.animate-vu-bar { will-change: transform; transform-origin: bottom; animation: vuEqualizer 0.65s ease-in-out infinite; }
+
+@keyframes doomTextFire {
+  0%, 100% { text-shadow: 0 -3px 4px #D8FFE6, 1px -8px 10px #00FF66, 3px 3px 0px #000; }
+  50% { text-shadow: -1px -4px 6px #ECFDF5, 2px -11px 14px #00FF66, 3px 3px 0px #000; }
+}
+.animate-doom-fire { animation: doomTextFire 0.42s steps(4, end) infinite; }
+
+/* Comic Cover UPC Barcode */
+.ticket-barcode {
+  background: repeating-linear-gradient(
+    90deg,
+    #0A0A0A 0px,
+    #0A0A0A 2px,
+    transparent 2px,
+    transparent 5px,
+    #0A0A0A 5px,
+    #0A0A0A 9px,
+    transparent 9px,
+    transparent 11px,
+    #0A0A0A 11px,
+    #0A0A0A 15px,
+    transparent 15px,
+    transparent 17px,
+    #0A0A0A 17px,
+    #0A0A0A 21px,
+    transparent 21px,
+    transparent 24px
+  );
+  height: 34px;
+  width: 100%;
+}
+
+@keyframes thermalLaserSweep {
+  0% { opacity: 0; transform: translate3d(0, -100%, 0); }
+  15%, 85% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(0, 100%, 0); }
+}
+.animate-thermal-scan {
+  will-change: transform, opacity;
+  animation: thermalLaserSweep 0.65s cubic-bezier(0.25, 0.9, 0.35, 1) both;
+}
+
+@keyframes barcodeLaser {
+  0%, 100% { transform: translate3d(-10%, 0, 0); opacity: 0.85; }
+  50% { transform: translate3d(105%, 0, 0); opacity: 1; }
+}
+.animate-barcode-laser {
+  will-change: transform;
+  animation: barcodeLaser 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cyber-glitch,
+  .animate-doom-fire,
+  .animate-sticker-a,
+  .animate-sticker-b,
+  .animate-sticker-wiggle,
+  .animate-ambient-1,
+  .animate-ambient-2,
+  .animate-shimmer-sweep,
+  .animate-tape-spin {
+    animation: none !important;
+  }
+}
