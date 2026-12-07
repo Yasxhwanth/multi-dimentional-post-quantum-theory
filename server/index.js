@@ -1461,18 +1461,21 @@ function serveStatic(res, pathname) {
   fs.createReadStream(filePath).pipe(res);
 }
 
-// Multi-Webhook Failover Pool configuration (RNSIT-only: configure via env or Admin HQ; never falls back to external college hooks)
-const DEFAULT_WEBHOOK_POOL = [];
+// Multi-Webhook Failover Pool configuration (RNSIT Make.com webhook default; overridden when env/Admin HQ webhook is set)
+const DEFAULT_WEBHOOK_POOL = [
+  'https://hook.eu1.make.com/rajbxlc8ya0rq88jjkkf2uomoyhv9u9g',
+];
 
 function parseWebhookPool(input) {
-  if (!input) return [];
+  if (!input) return [...DEFAULT_WEBHOOK_POOL];
   const list = [];
   if (Array.isArray(input)) {
     list.push(...input);
   } else if (typeof input === 'string') {
     list.push(...input.split(/[,\n;]+/));
   }
-  return list.map(s => s.trim()).filter(s => s.startsWith('http'));
+  const cleaned = list.map(s => s.trim()).filter(s => s.startsWith('http'));
+  return cleaned.length > 0 ? cleaned : [...DEFAULT_WEBHOOK_POOL];
 }
 
 function postJsonToUrl(targetUrl, jsonPayload, timeoutMs = 8000) {
